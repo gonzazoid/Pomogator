@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+package-lock.json
+build/*
+*.swp
+*.swo
+src/config.js
+configs/options.json

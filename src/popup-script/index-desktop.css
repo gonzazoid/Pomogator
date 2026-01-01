@@ -1,0 +1,19 @@
+body {
+  overscroll-behavior: none;
+  border: solid 1px #777777;
+  margin: 0px;
+  padding: 5px;
+  background: #eeeeee;
+  width: 420px;
+  height: 640px;
+  overflow: hidden;
+}
+body::-webkit-scrollbar {
+  display: none;
+}
+#root {
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+}

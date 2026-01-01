@@ -1,0 +1,6 @@
+{
+  "build": "production",
+  "project": "ext",
+  "platform": "desktop",
+  "backendDomain": "gonzazoid.com"
+}

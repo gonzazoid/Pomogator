@@ -1,0 +1,35 @@
+body {
+  overscroll-behavior: none;
+  border: solid 1px #777777;
+  margin: 0px;
+  padding: 5px;
+  background: #eeeeee;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+body::-webkit-scrollbar {
+  display: none;
+}
+#root {
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+}
+
+h4 {
+  font-size: 3rem;
+}
+
+p {
+  font-size: 2rem;
+}
+
+button {
+  font-size: 2rem;
+}
+
+li[role="menuitem"] {
+  font-size: 2.4rem;
+}
