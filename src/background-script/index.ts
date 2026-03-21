@@ -102,6 +102,12 @@ const dispatcher = (message: any, sender: chrome.runtime.MessageSender, sendResp
   case "closeCurrentSession":
     emptyResponse(sessions.closeCurrentSession(message.save));
     break;
+  case "exportSessions":
+    emptyResponse(sessions.exportSessions(message.sessionsIds));
+    break;
+  case "importSessions":
+    emptyResponse(sessions.importSessions(message.fileName));
+    break;
   case "switchSession":
     emptyResponse(api.switchSession(message.sessionId));
     break;

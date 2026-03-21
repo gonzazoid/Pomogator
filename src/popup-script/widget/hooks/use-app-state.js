@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
 
-import selectors from "popup/store/get-selectors";
+import selectors from "src/store/get-selectors";
 
 export default (keys) => {
   const getStateProps = (state) => {

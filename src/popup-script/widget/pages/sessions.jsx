@@ -15,22 +15,11 @@ import P from "widget/components/p";
 import Page from "./page";
 
 /* eslint-disable-next-line no-undef */
-const platform = PLATFORM; // DefinePlugin
-
-const Input = platform === "desktop" ?
+const Input =
   styled.input`
     height: 20px;
     width: 95%;
     font-size: 14px;
-    border-radius: 3px;
-    border: 1px solid grey;
-    padding-left: 8px;
-    margin: 3px;
-  ` :
-  styled.input`
-    height: 3.1rem;
-    width: 95%;
-    font-size: 2rem;
     border-radius: 3px;
     border: 1px solid grey;
     padding-left: 8px;
@@ -72,8 +61,8 @@ const SelectSessionsButton = () => {
       <Button onClick={onClick}>
         <DoneAllIcon
           sx={{
-            width: platform === "desktop" ? "16px" : "4rem",
-            height: platform === "desktop" ? "16px" : "4rem",
+            width: "16px",
+            height: "16px",
             color: selectingMode ? "#19AB27" : "#6F7577",
           }}
         />
@@ -83,17 +72,11 @@ const SelectSessionsButton = () => {
   );
 };
 
-const Header = platform === "desktop" ?
+const Header =
   styled.div`
     width: 100%;
     display: flex;
     justify-content: space-between;
-  ` :
-  styled.div`
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    font-size: 2rem;
   `;
 
 const ToolbarContainer = styled.div`
@@ -132,7 +115,7 @@ const SessionsPage = () => {
   const filteredList = (
     list
       .filter(session => session)
-      .filter(session => (inputValue ? session.title.includes(inputValue) : session))
+      .filter(session => (inputValue ? session.title.toLowerCase().includes(inputValue.toLowerCase()) : session))
   );
 
   return (
@@ -142,12 +125,22 @@ const SessionsPage = () => {
       {
         on ? (
           <>
-            <SessionsToolBar />
-            <Input
-              placeholder={t("sessionsSearchPlaceholder")}
-              onChange={_onInputChange}
-            />
-            <SessionsView sessions={filteredList} />
+            {
+              list.length ? (
+                <>
+                  <SessionsToolBar />
+                  <Input
+                    placeholder={t("sessionsSearchPlaceholder")}
+                    onChange={_onInputChange}
+                  />
+                  <SessionsView sessions={filteredList} />
+                </>
+              ) : (
+                <P>
+                  {t("sessionsEmptyListMessage")}
+                </P>
+              )
+            }
             <CreateNewSessionForm />
           </>
         ) : <P>{t("sessionsToStartMessage")}</P>

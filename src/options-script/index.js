@@ -1,5 +1,5 @@
 import renderWidget from "./render-widget";
-import "./index-android.css";
+import "./index.css";
 
 const start = () => {
   if (document.readyState !== "loading") renderWidget();

@@ -1,5 +1,5 @@
-import globals from "popup/store/globals/globals-list";
-import globalStorage from "popup/store/globals/global-storage";
+import globals from "src/store/globals/globals-list";
+import globalStorage from "src/store/globals/global-storage";
 
 const migrationsList = globals.map(module => module.migrations).filter(module => !!module);
 

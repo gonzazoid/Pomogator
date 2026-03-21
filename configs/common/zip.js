@@ -6,7 +6,7 @@ module.exports = (options) => {
     plugins: [
       new ZipPlugin({
         path: "../",
-        filename: `${options.project}.zip`,
+        filename: `ext.zip`,
         // OPTIONAL: see https://github.com/thejoshwolfe/yazl#endoptions-finalsizecallback
         zipOptions: {
           forceZip64Format: false,

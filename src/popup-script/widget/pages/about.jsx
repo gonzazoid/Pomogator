@@ -22,7 +22,7 @@ const AboutPage = () => (
     <Page>
       <Content>
         <P>
-          Pomogator v0.9
+          Pomogator v1.1
         </P>
       </Content>
     </Page>

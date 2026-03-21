@@ -39,21 +39,19 @@ import { lockProfile, releaseProfile } from "./mutex-table";
 
 class Profile {
   constructor() { // TODO memory leak
-    const holder = this;
     chrome.storage.onChanged.addListener((changes) => {
       if (changes.profile) {
-        holder.profile = changes.profile.newValue;
+        this.profile = changes.profile.newValue;
       }
     });
   }
 
   login(login, password) {
-    const holder = this;
     return (
       lockProfile()
         .then(() => server.login(login, password))
         .then(profile => set("profile", profile))
-        .then(() => holder.pullAccounts(true))
+        .then(() => this.pullAccounts(true))
         .finally(() => releaseProfile())
     );
   }
@@ -70,14 +68,13 @@ class Profile {
   }
 
   async logout() {
-    const holder = this;
     return (
       this.credentials()
         .then(({ login, authToken }) => (
           lockProfile()
             .then(() => server.logout(login, authToken))
         ))
-        .then(() => { holder.profile = undefined; })
+        .then(() => { this.profile = undefined; })
         .finally(() => releaseProfile())
         .then(() => removeItem("profile"))
         .then(() => removeItem("items")) // TODO mutex
@@ -139,11 +136,9 @@ class Profile {
     receiverAccount,
     amount,
   ) {
-    const holder = this;
-
     return (
       lockProfile()
-        .then(() => holder.credentials())
+        .then(() => this.credentials())
         .then(({ login, authToken }) => server.sendMoney(
           login,
           authToken,
@@ -153,13 +148,12 @@ class Profile {
           receiverAccount,
           amount,
         ))
-        .then(() => holder.pullAccounts(true))
+        .then(() => this.pullAccounts(true))
         .finally(() => releaseProfile())
     );
   }
 
   updateSessionSettings(sessionId, updateData) {
-    const holder = this;
     return (
       lockProfile()
         .then(() => get("profile"))
@@ -175,13 +169,12 @@ class Profile {
             },
           },
         }))
-        .then(newSettings => holder.push(newSettings, true))
+        .then(newSettings => this.push(newSettings, true))
         .finally(() => releaseProfile())
     );
   }
 
   changeSessionsTouchedStatus(sessionsIds, touched) {
-    const holder = this;
     return (
       lockProfile()
         .then(() => get("profile"))
@@ -205,13 +198,12 @@ class Profile {
           };
           return newSettings;
         })
-        .then(newSettings => holder.push(newSettings, true))
+        .then(newSettings => this.push(newSettings, true))
         .finally(() => releaseProfile())
     );
   }
 
   deleteSessionsSettings(sessionsIds) {
-    const holder = this;
     return (
       lockProfile()
         .then(() => get("profile"))
@@ -228,7 +220,7 @@ class Profile {
           };
           return newSettings;
         })
-        .then(newSettings => holder.push(newSettings, true))
+        .then(newSettings => this.push(newSettings, true))
         .finally(() => releaseProfile())
     );
   }

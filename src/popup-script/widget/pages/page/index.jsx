@@ -9,21 +9,15 @@ import useAppState from "widget/hooks/use-app-state";
 
 import Balance from "widget/components/accounts/balance";
 import LinkButton from "widget/components/link-button";
+import BlockingModal from "widget/components/blocking-modal";
 
 import Header from "./header";
 import Footer from "./footer";
 
-/* eslint-disable-next-line no-undef */
-const platform = PLATFORM; // DefinePlugin
-const Container = platform === "desktop" ?
+const Container =
   styled.div`
     overflow: hidden;
     padding: 10px;
-  ` :
-  styled.div`
-    overflow: hidden;
-    padding: 0.1rem;
-    margin: 2rem;
   `;
 
 const PageToolBar = styled.span`
@@ -32,23 +26,13 @@ const PageToolBar = styled.span`
   top: 20px;
 `;
 
-const UserContainer = platform === "desktop" ?
+const UserContainer =
   styled.span`
     -webkit-font-smoothing: antialiased;
     font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
     font-size: .8125rem;
     font-weight: 700;
     line-height: 1rem;
-    color: gray;
-    font-weight: bold;
-    margin-left: 5px;
-  ` :
-  styled.span`
-    -webkit-font-smoothing: antialiased;
-    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 2.1rem;
     color: gray;
     font-weight: bold;
     margin-left: 5px;
@@ -123,8 +107,10 @@ const Page = ({
   const { t } = useTranslation();
   const {
     profile,
+    somethingInProgress,
   } = useAppState([
     "profile",
+    "somethingInProgress",
   ]);
 
   useEffect(() => {
@@ -152,6 +138,11 @@ const Page = ({
     };
   }, [profile]);
 
+  // TODO
+  const cancelAction = () => {
+    // do nothing for now
+  };
+
   const location = useLocation();
   const pathname = location.pathname.split("/").slice(0, 2).join("/");
 
@@ -175,6 +166,7 @@ const Page = ({
       {children}
       <Footer />
       <Tooltip id="tooltip" />
+      { somethingInProgress ? <BlockingModal onCancel={cancelAction} /> : null }
     </Container>
   );
 };

@@ -32,11 +32,11 @@ module.exports = options => () => {
 
   return [
     {
-      name: "src/popup-script/store/globals/globals-list.js",
+      name: "src/store/globals/globals-list.js",
       src: globalsSrc,
     },
     {
-      name: "src/popup-script/store/locals/locals-list.js",
+      name: "src/store/locals/locals-list.js",
       src: localsSrc,
     },
   ];

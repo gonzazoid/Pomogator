@@ -6,16 +6,9 @@ import useTouched from "widget/hooks/use-touched";
 
 import SessionMenu from "./sessions/menu/single-session-menu";
 
-/* eslint-disable-next-line no-undef */
-const platform = PLATFORM; // DefinePlugin
-
-const Row = platform === "desktop" ?
+const Row =
   styled.tr`
     height: 20px;
-    cursor: pointer;
-  ` :
-  styled.tr`
-    height: 3.2rem;
     cursor: pointer;
   `;
 
@@ -34,24 +27,13 @@ const SessionContainer = styled.div`
   width: 100%;
 `;
 
-const SessionHeader = platform === "desktop" ?
+const SessionHeader =
   styled.div`
     margin-left: 5px;
     font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
     font-size: .8125rem;
     font-weight: 500;
     line-height: 1.5rem;
-    color: #6F7577;
-    &:hover {
-      color: #548EAA;
-    }
-  ` :
-  styled.div`
-    margin-left: 5px;
-    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-    font-size: 3rem;
-    font-weight: 500;
-    line-height: 3.1rem;
     color: #6F7577;
     &:hover {
       color: #548EAA;

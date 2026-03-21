@@ -6,8 +6,6 @@ module.exports = (options) => {
 
   const extEnv = {
     build: options.env.build,
-    project: options.project,
-    platform: options.env.platform || "desktop",
   };
 
   if (extEnv.build === "production") {

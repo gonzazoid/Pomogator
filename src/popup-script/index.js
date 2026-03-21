@@ -1,5 +1,5 @@
 import renderWidget from "./render-widget";
-import "./index-desktop.css";
+import "./index.css";
 
 const start = () => {
   if (document.readyState !== "loading") renderWidget();

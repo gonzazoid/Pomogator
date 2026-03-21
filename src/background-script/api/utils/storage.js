@@ -16,7 +16,6 @@ const removeItem = key => chrome.storage.local.remove(key);
 const removeItems = keys => chrome.storage.local.remove(keys);
 
 const update = async (key, values) => {
-  console.log("UPDATE!!!", key, values);
   const object = await get(key);
   const freshObject = { ...object, ...values };
   return set(key, freshObject);

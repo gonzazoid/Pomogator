@@ -5,9 +5,6 @@ import Menu from "@mui/material/Menu";
 
 import TripleDotsIcon from "widget/icons/triple-dots-vertical";
 
-/* eslint-disable-next-line no-undef */
-// const platform = PLATFORM; // DefinePlugin
-
 const SessionMenuButton = styled.button`
   margin-right: 5px;
   cursor: pointer;

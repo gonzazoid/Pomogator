@@ -9,7 +9,6 @@ import useAppState from "widget/hooks/use-app-state";
 
 import SessionView from "./session-view";
 import ItemView from "./item-view";
-import P from "./p";
 
 const groupByItems = (sessions) => {
   const items = (
@@ -28,17 +27,10 @@ const groupByItems = (sessions) => {
   });
 };
 
-/* eslint-disable-next-line no-undef */
-const platform = PLATFORM; // DefinePlugin
-const Row = platform === "desktop" ?
+const Row =
   styled.tr`
     height: 20px;
     cursor: pointer;
-  ` :
-  styled.tr`
-    height: 3.2rem;
-    cursor: pointer;
-    font-size: 1.8rem;
   `;
 
 const Tbody = styled.tbody`
@@ -261,15 +253,6 @@ const Group = ({ group }) => {
 };
 
 export default ({ sessions }) => {
-  const { t } = useTranslation();
-  if (!sessions || !sessions.length) {
-    return (
-      <P>
-        {t("sessionsEmptyListMessage")}
-      </P>
-    );
-  }
-
   const groupedByItems = groupByItems(sessions);
 
   return (

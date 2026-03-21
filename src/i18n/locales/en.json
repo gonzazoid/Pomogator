@@ -73,6 +73,8 @@
     "sessionsMarkAsRead": "mark as read",
     "sessionsMarkAsUnread": "mark as unread",
     "sessionsDeleteSession": "delete the session",
+    "sessionsExportSession": "export the session",
+    "sessionsImportSession": "import sessions",
     "sessionsDeleteSessions": "delete the sessions",
     "on": "on",
     "off": "off",

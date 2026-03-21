@@ -102,7 +102,6 @@ class Items {
     const itemsIds = _itemsIds.filter(id => id);
     if (!itemsIds.length) return Promise.resolve();
 
-    const holder = this;
     return (
       profile.credentials()
         .then(({ login, authToken }) => (
@@ -112,14 +111,13 @@ class Items {
               return server.getItems(login, authToken, itemsIds);
             })
         ))
-        .then(items => holder.fetchInfo(items))
+        .then(items => this.fetchInfo(items))
         .then(items => update("items", items))
         .finally(() => releaseItems(itemsIds))
     );
   }
 
   fetchAllActive() {
-    const holder = this;
     return (
       profile.credentials()
         .then(({ login, authToken }) => {
@@ -127,7 +125,7 @@ class Items {
           return server
             .getAllActiveItems(login, authToken);
         })
-        .then(items => holder.fetchInfo(items))
+        .then(items => this.fetchInfo(items))
         .then(items => update("items", items))
     );
   }
@@ -140,15 +138,13 @@ class Items {
   }
 
   fetchOwnItems() {
-    const holder = this;
-
     return (
       profile.credentials()
         .then(({ login, authToken }) => {
           if (!authToken) return [];
           return server.getOwnItems(login, authToken);
         })
-        .then(itemsIds => holder.fetch(itemsIds))
+        .then(itemsIds => this.fetch(itemsIds))
     );
   }
 

@@ -72,9 +72,23 @@ const resolveHttpCacheEntry = (resolveTable, entry) => (
   })
 );
 
+const resolveHttpCacheEntryForExport = (resolveTable, entry) => (
+  {
+    ...entry,
+    stream0: resolveTable[entry.stream0],
+    stream1: resolveTable[entry.stream1],
+    stream2: resolveTable[entry.stream2],
+  }
+);
+
 const resolveFiles = async (httpCache) => {
   const filesTable = await files.fetch(getFiles(httpCache));
   return Promise.all(httpCache.map(resolveHttpCacheEntry.bind(undefined, filesTable)));
+};
+
+const resolveFilesForExport = async (httpCache) => {
+  const filesTable = await files.fetch(getFiles(httpCache));
+  return Promise.all(httpCache.map(resolveHttpCacheEntryForExport.bind(undefined, filesTable)));
 };
 
 const prepareHttpCacheEntryToSave = async (httpEntry) => {
@@ -96,6 +110,7 @@ export default {
   clear,
   getFiles,
   resolveFiles,
+  resolveFilesForExport,
   prepareToSave,
   httpCacheEntryAtob,
 };

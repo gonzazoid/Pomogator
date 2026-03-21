@@ -1,0 +1,37 @@
+/* Backdrop styles */
+.modal-backdrop {
+  /* Position fixed to cover the entire viewport */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Make it transparent but still block events */
+  background-color: gray; 
+  opacity: 0.33;
+  /* Use a high z-index to be on top of the main content */
+  z-index: 1000; 
+  /* You can make it a semi-transparent dark overlay instead for better UX: 
+  background-color: rgba(0, 0, 0, 0.5); */
+}
+
+/* Modal Content styles */
+.modal-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Ensure content is above the backdrop */
+  z-index: 1001; 
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 90%;
+}
+
+/* Optional: Prevent body scrolling when modal is open for a better user experience */
+body.modal-open {
+  overflow: hidden;
+}

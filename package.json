@@ -1,13 +1,12 @@
 {
     "name": "pomogator",
-    "version": "0.0.4",
+    "version": "0.1.1",
     "description": "",
     "scripts": {
         "test": "jest",
         "test:watch": "npm test -- --watch",
         "build": "webpack --mode=production --env build=development --config configs/webpack.config.js",
-        "buildProd": "webpack --mode=production --env build=production --config configs/webpack.config.js",
-        "buildAndroid": "webpack --mode=production --env build=production --env platform=android --config configs/webpack.config.js"
+        "buildProd": "webpack --mode=production --env build=production --config configs/webpack.config.js"
     },
     "repository": {},
     "author": "Appaev Timur aka gonzazoid",

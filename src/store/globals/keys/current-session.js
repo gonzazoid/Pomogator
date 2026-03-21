@@ -1,5 +1,5 @@
-import getSyncAction from "popup/store/globals/get-sync-action";
-import globalStorage from "popup/store/globals/global-storage";
+import getSyncAction from "src/store/globals/get-sync-action";
+import globalStorage from "src/store/globals/global-storage";
 
 const defaultValue = "";
 const name = "currentSession";

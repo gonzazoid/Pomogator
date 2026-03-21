@@ -13,6 +13,7 @@ import {
   get,
   set,
   update,
+  removeItem,
 } from "./utils/storage";
 
 import server from "./server";
@@ -48,6 +49,15 @@ const resolveFiles = async (session) => {
   };
 };
 
+const resolveFilesForExport = async (session) => {
+  if (!session.httpCache) return session;
+
+  return {
+    ...session,
+    httpCache: await http.resolveFilesForExport(session.httpCache),
+  };
+};
+
 class Sessions {
   async getSessionState() {
     const tabs = await tabsCtrl.getAll();
@@ -78,8 +88,6 @@ class Sessions {
     data.faviconCache = faviconCache;
     data.localStoragesPlain = localStoragesPlain;
 
-    console.log("STATE!!!", data);
-
     return data;
   }
 
@@ -91,30 +99,36 @@ class Sessions {
   }
 
   async clearSessionState(states) {
-    await tabsCtrl.closeAll();
-    const tasks = [cookiesCtrl.clear()];
+    return (
+      set("somethingInProgress", "savingSession")
+        .then(async () => {
+          await tabsCtrl.closeAll();
+          const tasks = [cookiesCtrl.clear()];
 
-    if (chrome.diskCache) {
-      if (states) {
-        const { oldSession, newSession } = states;
-        tasks.push(http.clear(oldSession.httpCache, newSession.httpCache));
-      } else {
-        tasks.push(http.clear());
-      }
-    }
+          if (chrome.diskCache) {
+            if (states) {
+              const { oldSession, newSession } = states;
+              tasks.push(http.clear(oldSession.httpCache, newSession.httpCache));
+            } else {
+              tasks.push(http.clear());
+            }
+          }
 
-    if (chrome.hstsCache) {
-      tasks.push(hsts.clear());
-    }
+          if (chrome.hstsCache) {
+            tasks.push(hsts.clear());
+          }
 
-    if (chrome.sqliteCache) {
-      tasks.push(favicon.clear());
-    }
+          if (chrome.sqliteCache) {
+            tasks.push(favicon.clear());
+          }
 
-    if (chrome.localStorages) {
-      tasks.push(localStorageRaw.clear());
-    }
-    return Promise.all(tasks);
+          if (chrome.localStorages) {
+            tasks.push(localStorageRaw.clear());
+          }
+          return Promise.all(tasks);
+        })
+        .finally(() => set("somethingInProgress", ""))
+    );
   }
 
   async createSession(sessionName, sessionData = {}) {
@@ -190,12 +204,11 @@ class Sessions {
 
   delete(sessionsIds) { // TODO delete mutex
     // TODO clean file storage
-    const holder = this;
     return (
       get("currentSession")
         .then((currentSession) => {
           if (currentSession && sessionsIds.includes(currentSession)) {
-            return holder.closeCurrentSession();
+            return this.closeCurrentSession();
           }
           return Promise.resolve();
         })
@@ -220,15 +233,69 @@ class Sessions {
     );
   }
 
+  async exportSessions(sessionsIds) {
+    console.log(sessionsIds);
+    const sessions = await get("sessions");
+    return lockSessions(sessionsIds)
+      .then(() => sessionsIds.map(sessionId => resolveFilesForExport(sessions[sessionId])))
+      .then(promises => Promise.all(promises))
+      .then((sessionsData) => {
+        const content = JSON.stringify(sessionsData);
+
+        const date = new Date();
+        const filename = `generated_page_${date.toISOString().replaceAll(/[-:.]/gi, "_")}.html`;
+        const mimeType = "text/html";
+
+        const blob = new Blob([content], { type: mimeType });
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const buffer = reader.result;
+          const blobUrl = `data:${blob.type};base64,${btoa(new Uint8Array(buffer).reduce((data, byte) => data + String.fromCharCode(byte), ""))}`;
+          // TODO add error handling & ondownloadstarted
+          chrome.downloads.download({
+            url: blobUrl,
+            filename,
+            saveAs: true,
+            conflictAction: "uniquify",
+          });
+        };
+        reader.readAsArrayBuffer(blob);
+      })
+      .finally(() => releaseSessions(sessionsIds));
+  }
+
+  importSessions(fileName) {
+    console.log("import sessions", fileName);
+    return get(fileName)
+      .then((file) => {
+        let sessions;
+        try {
+          sessions = JSON.parse(file);
+        } catch {
+        }
+        if (sessions) {
+          return Promise.all(sessions.map(async (session) => {
+            const normalizedSession = await this.syncFilesAndGetNormalizedSession(session);
+            const sessionId = uuidv4();
+            return (
+              update("sessions", { [sessionId]: { ...normalizedSession, id: sessionId } })
+            );
+          }));
+        }
+        return Promise.resolve();
+      })
+      .finally(() => removeItem(fileName));
+  }
+
   async saveCurrentSession() {
     const currentSessionId = await get("currentSession");
     const sessions = await get("sessions");
 
-    const holder = this;
-
     if (typeof currentSessionId === "string" && currentSessionId !== "") {
       return (
-        lockSession(currentSessionId)
+        set("somethingInProgress", "savingSession")
+          .then(() => lockSession(currentSessionId))
           .then(async () => {
             const data = sessions[currentSessionId];
             const sessionCurrentState = await this.getSessionState();
@@ -238,13 +305,14 @@ class Sessions {
               ...sessionCurrentState,
             };
             const normalizedSession = await prepareSessionToSave(updatedSession);
-            await holder.syncSession(updatedSession);
+            await this.syncSession(updatedSession);
             return (
               update("sessions", { [currentSessionId]: normalizedSession })
                 .then(() => ({ oldSession: data, newSession: normalizedSession }))
             );
           })
           .finally(() => releaseSession(currentSessionId))
+          .finally(() => set("somethingInProgress", ""))
       );
     }
     return Promise.resolve();
@@ -259,20 +327,23 @@ class Sessions {
   }
 
   async saveHomeSession() {
-    const state = await this.getSessionState();
-    set("homeSession", state);
-    this.clearSessionState();
+    return (
+      set("somethingInProgress", "savingSession")
+        .then(() => this.getSessionState())
+        .then(state => set("homeSession", state))
+        .then(() => this.clearSessionState())
+        .finally(() => set("somethingInProgress", ""))
+    );
   }
 
   restoreHomeSession() {
-    const holder = this;
     return (
       get("currentSession")
         .then((currentSession) => {
           if (currentSession) {
-            return holder.closeCurrentSession();
+            return this.closeCurrentSession();
           }
-          return Promise.resolve();
+          return this.clearSessionState();
         })
         .then(() => get("homeSession"))
         .then(async (state) => {
@@ -280,7 +351,7 @@ class Sessions {
             /* eslint-disable-next-line no-param-reassign */
             state.httpCache = await Promise.all(state.httpCache.map(http.httpCacheEntryAtob)); // TODO !!!
           }
-          return holder._restoreSession(state);
+          return this._restoreSession(state);
         })
     );
   }
@@ -294,8 +365,6 @@ class Sessions {
       faviconCache,
       localStoragesPlain,
     } = session;
-
-    console.log("RESTORE!!!", session);
 
     const tasks = [cookiesCtrl.set(cookies)];
 
@@ -325,12 +394,12 @@ class Sessions {
 
   async restoreSession(sessionId) {
     return (
-      lockSession(sessionId)
+      set("somethingInProgress", "savingSession")
+        .then(() => lockSession(sessionId))
         .then(async () => {
           const sessions = await get("sessions");
           let session = sessions[sessionId];
           if (session.short) {
-            console.log("SHORT SESSION!!!");
             const { login, authToken } = await profile.credentials();
             const [_session] = await server.getSessions(login, authToken, [session.id]);
             session = _session;
@@ -341,14 +410,23 @@ class Sessions {
           await set("currentSession", sessionId);
         })
         .finally(() => releaseSession(sessionId))
+        .finally(() => set("somethingInProgress", ""))
     );
   }
 
   switchSession(sessionId) {
-    const holder = this;
     return (
-      this.closeCurrentSession()
-        .then(() => holder.restoreSession(sessionId))
+      get("currentSession")
+        .then((currentSession) => {
+          if (!currentSession) {
+            return this.clearSessionState();
+          }
+          return Promise.resolve();
+        })
+        .then(() => (
+          this.closeCurrentSession()
+            .then(() => this.restoreSession(sessionId))
+        ))
     );
   }
 
@@ -369,8 +447,6 @@ class Sessions {
   }
 
   buy(itemId, count) {
-    const holder = this;
-
     return (
       profile.credentials()
         .then(({ login, authToken }) => {
@@ -380,12 +456,11 @@ class Sessions {
               .buy(login, authToken, { itemId, count })
           );
         })
-        .then(sessionsIds => holder.fetch(sessionsIds))
+        .then(sessionsIds => this.fetch(sessionsIds))
     );
   }
 
   moveSessionsToItem(sessionsIds, itemId) {
-    const holder = this;
     return (
       lockSessions(sessionsIds)
         .then(() => profile.credentials())
@@ -394,17 +469,16 @@ class Sessions {
             .patchSessions(login, authToken, sessionsIds, { itemId })
         ))
         .finally(() => releaseSessions(sessionsIds))
-        .then(() => holder.fetch(sessionsIds)) // TODO we should just patch sessions in place
+        .then(() => this.fetch(sessionsIds)) // TODO we should just patch sessions in place
     );
   }
 
   sendSessions(sessionsIds, to) {
-    const holder = this;
     return (
       get("currentSession")
         .then((currentSession) => {
           if (currentSession && sessionsIds.includes(currentSession)) {
-            return holder.closeCurrentSession();
+            return this.closeCurrentSession();
           }
           return Promise.resolve();
         })
@@ -424,8 +498,6 @@ class Sessions {
   }
 
   fetchOwnSessions() {
-    const holder = this;
-
     return (
       profile.credentials()
         .then(({ login, authToken }) => {
@@ -435,8 +507,12 @@ class Sessions {
               .getOwnSessions(login, authToken)
           );
         })
-        .then(sessionsIds => holder.fetchShort(sessionsIds))
+        .then(sessionsIds => this.fetchShort(sessionsIds))
     );
+  }
+
+  clearAll() {
+
   }
 }
 

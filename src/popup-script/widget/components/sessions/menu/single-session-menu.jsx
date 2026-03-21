@@ -9,6 +9,7 @@ import MoveToItem from "./items/move-to-item";
 import SendSessions from "./items/send-sessions";
 import ChangeTouchedStatus from "./items/change-touched-status";
 import Delete from "./items/delete";
+import Export from "./items/export";
 
 const SessionMenu = ({ session }) => {
   const { t } = useTranslation();
@@ -31,6 +32,7 @@ const SessionMenu = ({ session }) => {
         { t("sesionsTransferSessionToAnotherUser") }
       </SendSessions>
       <Delete sessionsIds={[session.id]}>{t("sessionsDeleteSession")}</Delete>
+      <Export sessionsIds={[session.id]}>{t("sessionsExportSession")}</Export>
     </SessionsMenu>
   );
 };

@@ -32,7 +32,7 @@
   "settings": {
     "import/resolver": {
       "webpack": {
-        "config": "configs/common/aliases-ext.js"
+        "config": "configs/common/aliases.js"
       }
     },
     "react": {

@@ -1,8 +1,5 @@
 import React from "react";
 
-/* eslint-disable-next-line no-undef */
-const platform = PLATFORM; // DefinePlugin
-
 const IconTripleDots = ({
   style,
   color,
@@ -10,8 +7,8 @@ const IconTripleDots = ({
 }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    height={platform === "desktop" ? "21px" : "4rem"}
-    width={platform === "desktop" ? "21px" : "4rem"}
+    height="21px"
+    width="21px"
     viewBox="0 0 24 24"
     style={style}
     className={className}

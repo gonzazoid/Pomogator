@@ -13,12 +13,10 @@ import users from "./users";
 
 class Api {
   login(login, password) {
-    const holder = this;
-
     return (
       profile
         .login(login, password)
-        .then(() => holder.fetchOwnProperties())
+        .then(() => this.fetchOwnProperties())
         .then(() => get("profile"))
         .then(profileData => update("users", { [profileData.id]: profileData }))
     );
@@ -96,6 +94,10 @@ class Api {
         .then(() => profile.deleteSessionsSettings(sessionsIds))
         .then(() => mutexTable.deleteSessions(sessionsIds))
     );
+  }
+
+  clearAllData() {
+
   }
 }
 

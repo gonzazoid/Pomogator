@@ -8,7 +8,6 @@ module.exports = (options) => {
       extensions: [".ts", ".js", ".jsx", ".css"],
       alias: {
         src: path.resolve(__dirname, "../../src"),
-        generated: path.join(path.resolve(__dirname, "../../src"), "generated", options.project),
         back: path.resolve(__dirname, "../../src/background-script"),
         content: path.resolve(__dirname, "../../src/content-script"),
         popup: path.resolve(__dirname, "../../src/popup-script"),

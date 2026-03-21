@@ -11,9 +11,6 @@ import Page from "./page";
 import Input from "./components/login-input";
 import Button from "./components/login-button";
 
-/* eslint-disable-next-line no-undef */
-// const platform = PLATFORM; // DefinePlugin
-
 const Form = styled.form`
   display: flex;
   flex-direction: column;

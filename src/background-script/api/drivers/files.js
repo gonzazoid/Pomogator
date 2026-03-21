@@ -12,7 +12,6 @@ const onlyUnique = (value, index, array) => array.indexOf(value) === index;
 
 const fetch = async (hashes) => {
   const files = await getMany(hashes);
-  console.log("FILES!!!", hashes, files);
 
   const unresolved = hashes.filter(key => !files[key]);
   if (!unresolved.length) return files;

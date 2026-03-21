@@ -7,10 +7,9 @@ const ESLintPlugin = require("eslint-webpack-plugin");
 module.exports = (options) => {
   const {
     mode,
-    project,
   } = options;
   console.log("OPTIONS!!!", options);
-  const outputPath = path.resolve(__dirname, `../../build/${project}/`);
+  const outputPath = path.resolve(__dirname, `../../build/ext/`);
 
   const config = {
     stats: { excludeModules: false, exclude: undefined, modules: true },
@@ -45,11 +44,10 @@ module.exports = (options) => {
     plugins: [
       new webpack.DefinePlugin({
         BACKEND_DOMAIN: `"${options.backendDomain}"`,
-        PLATFORM: `"${options.platform}"`
       }),
       new ESLintPlugin({
         extensions: [".ts", ".js", ".jsx"],
-        overrideConfigFile: path.resolve(__dirname, `../../.eslintrc-${project}.json`)
+        overrideConfigFile: path.resolve(__dirname, `../../.eslintrc.json`)
       }),
     ],
   };

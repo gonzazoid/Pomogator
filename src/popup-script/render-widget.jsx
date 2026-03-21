@@ -6,10 +6,10 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 
-import en from "./assets/locales/en.json";
+import en from "src/i18n/locales/en.json";
+import getStore from "src/store";
 
 import Widget from "./widget";
-import getStore from "./store";
 
 const resources = {
   en,

@@ -11,20 +11,11 @@ import InfoIcon from "@mui/icons-material/Info";
 
 import ToggleOnOff from "widget/components/toggle-on-off";
 
-/* eslint-disable-next-line no-undef */
-const platform = PLATFORM; // DefinePlugin
-
-const PositionFixedContainer = platform === "desktop" ?
+const PositionFixedContainer =
   styled.div`
     position: fixed;
     bottom: 15px;
     right: 15px;
-  ` :
-  styled.div`
-    position: fixed;
-    bottom: 15px;
-    right: 15px;
-    margin-bottom: 1rem;
   `;
 
 const PositionFixedBackContainer = styled.div`
@@ -74,22 +65,11 @@ const ButtonBack = styled.button`
   cursor: pointer;
 `;
 
-const TextBack = platform === "desktop" ?
+const TextBack =
   styled.span`
     font-family: Arial, Helvetica, sans-serif;
     font-weight: 600;
     font-size: 14px;
-    &::before {
-      content: " ";
-      display: inline-block;
-      width: 9px;
-    }
-    color: rgb(111, 117, 119);
-  ` :
-  styled.span`
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 600;
-    font-size: 3rem;
     &::before {
       content: " ";
       display: inline-block;
@@ -160,8 +140,6 @@ const Footer = () => {
           >
             <ArrowBackIcon
               sx={{
-                height: platform === "desktop" ? "" : "3rem",
-                width: platform === "desktop" ? "" : "3rem",
                 color: "rgb(111, 117, 119)",
               }}
             />
@@ -191,8 +169,8 @@ const Footer = () => {
             >
               <ContentCopyIcon
                 sx={{
-                  height: platform === "desktop" ? "24px" : "3rem",
-                  width: platform === "desktop" ? "24px" : "3rem",
+                  height: "24px",
+                  width: "24px",
                   color: "#6F7577",
                   transform: "scale(-1, 1)",
                 }}
@@ -204,8 +182,8 @@ const Footer = () => {
               <BookmarksIcon
                 sx={{
                   color: "#FFA400",
-                  height: platform === "desktop" ? "24px" : "3rem",
-                  width: platform === "desktop" ? "24px" : "3rem",
+                  height: "24px",
+                  width: "24px",
                 }}
               />
             </Button>
@@ -215,8 +193,8 @@ const Footer = () => {
               <MonetizationOnIcon
                 sx={{
                   color: "#19AB27",
-                  height: platform === "desktop" ? "24px" : "3rem",
-                  width: platform === "desktop" ? "24px" : "3rem",
+                  height: "24px",
+                  width: "24px",
                 }}
               />
             </Button>
@@ -226,8 +204,8 @@ const Footer = () => {
               <InfoIcon
                 sx={{
                   color: "#6F7577",
-                  height: platform === "desktop" ? "24px" : "3rem",
-                  width: platform === "desktop" ? "24px" : "3rem",
+                  height: "24px",
+                  width: "24px",
                 }}
               />
             </Button>

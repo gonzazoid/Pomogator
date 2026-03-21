@@ -4,53 +4,23 @@ import { useTranslation } from "react-i18next";
 
 import CreateSessionError from "./errors/session-create-error";
 
-/* eslint-disable-next-line no-undef */
-const platform = PLATFORM; // DefinePlugin
-const Input = platform === "desktop" ?
+const Input =
   styled.input`
-    width: 45%;
-    height: 20px;
-    font-size: 14px;
+    height: 1.4rem;
+    font-size: 0.7rem;
     border-radius: 3px;
     border: 1px solid grey;
-    padding-left: 8px;
-    margin: 3px;
-  ` :
-  styled.input`
-    width: 45%;
-    height: 3.1rem;
-    font-size: 2rem;
-    border-radius: 3px;
-    border: 1px solid grey;
-    padding-left: 8px;
     margin: 3px;
   `;
 
-const Button = platform === "desktop" ?
+const Button =
   styled.button`
     -webkit-font-smoothing: antialiased;
-    width: 45%;
-    height: 24px;
-    font-size: 14px;
+    height: 1.4rem;
+    font-size: 0.7rem;
     font-weight: bold;
     border-radius: 3px;
     border: 1px solid grey;
-    padding-left: 8px;
-    padding-right: 2px;
-    margin: 3px;
-    background-color: #19AB27;
-    color: white;
-  ` :
-  styled.button`
-    -webkit-font-smoothing: antialiased;
-    width: 45%;
-    height: 3.1rem;
-    font-size: 2rem;
-    font-weight: bold;
-    border-radius: 3px;
-    border: 1px solid grey;
-    padding-left: 8px;
-    padding-right: 2px;
     margin: 3px;
     background-color: #19AB27;
     color: white;
